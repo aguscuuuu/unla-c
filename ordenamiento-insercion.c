@@ -9,17 +9,13 @@ void mostrarVector(int v[], int n){
 }
 
 void ordenarInsercion(int vector[], int longitud){
-
     for(int i=1; i<longitud; i++){
-
         int valorActual = vector[i];
         int j = i-1;
-
         while(j >= 0 && vector[j] > valorActual){
             vector[j+1] = vector[j];
             j--;
         }
-
         vector[j+1] = valorActual;
     }
 }
