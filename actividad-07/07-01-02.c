@@ -6,13 +6,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+void mostrarVector(int vector[], int longitud){
+    for(int i=0; i<longitud; i++){
+        printf("%d ", vector[i]);
+    }
+}
+
 int buscarBinario(int *vector, int longitud, int numBuscado) {
     int *inicio = vector;
     int *fin = vector + longitud - 1;
-
     while (inicio <= fin) {
         int *medio = inicio + (fin - inicio) / 2;
-
         if (*medio == numBuscado) {
             return medio - vector; // calculamos la posici�n mediante la aritm�tica de punteros
         } else if (*medio < numBuscado) {
@@ -23,15 +27,16 @@ int buscarBinario(int *vector, int longitud, int numBuscado) {
     }
     return -1;
 }
+
 int main() {
+
     int vec[] = {1, 2, 5, 7, 9, 15, 25, 36, 75};
     int longitud = sizeof(vec) / sizeof(vec[0]);
     int numBuscado;
 
     printf("\nVector:\n");
-    for (int *iterador = vec; iterador < vec + longitud; iterador++) {
-        printf("%d ", *iterador);
-    }
+    mostrarVector(vec, longitud);
+
     printf("\n\nQue numero buscas?\n");
     scanf("%d", &numBuscado);
 
