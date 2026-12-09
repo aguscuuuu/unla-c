@@ -3,6 +3,8 @@
 
 int main(){
 
+    void *bloque = malloc(0);
+
 
 
     return 0;
