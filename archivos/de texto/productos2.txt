@@ -1,0 +1,4 @@
+Yerba 1kg;4500
+Cafe molido;6200
+Galletitas de agua;1300
+Leche;1100

@@ -42,7 +42,7 @@ int contarLineas(char *nombre){
 
 ProductoPtr cargarProductos(char *nombre, int *cantidad){
     *cantidad = contarLineas(nombre);
-    ProductoPtr p = obtenerMemoria(*cantLineas * sizeof(Producto));
+    ProductoPtr p = obtenerMemoria(*cantidad * sizeof(Producto));
     FILE *f = fopen(nombre, "r");
     corroborarSiAbrioArchivo(f);
     for(int i=0; i<*cantidad; i++){
@@ -53,12 +53,18 @@ ProductoPtr cargarProductos(char *nombre, int *cantidad){
 }
 
 void mostrarProductos(ProductoPtr vector, int cantidad){
-
+    for(int i=0; i<cantidad; i++){
+        printf("%s: $%d\n", vector[i].nombre, vector[i].precio);
+    }
 }
 
 int main(){
 
-
+    int cant;
+    ProductoPtr productos = cargarProductos("productos.txt", &cant);
+    printf("Se cargaron %d productos\n", cant);
+    mostrarProductos(productos, cant);
+    free(productos);
 
     return 0;
 }
