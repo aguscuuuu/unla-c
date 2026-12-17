@@ -6,11 +6,14 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 int main(){
 
-    // el numero secreto es 50 y el maximo de intentos es 10
-    int num = 50, numUsuario, maxIntentos = 10, intentos;
+    srand(time(NULL));
+    int num = rand() % 101;
+
+    int numUsuario, maxIntentos = 10, intentos;
 
     printf("\nAdivina el numero entre 1 y 100 en 10 intentos o menos \n");
     printf("-> ");

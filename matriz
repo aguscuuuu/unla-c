@@ -1,0 +1,128 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#define TAM 5
+
+int estaRepetido(int m[TAM][TAM], int fila, int col, int num){
+    for(int i=0; i<fila; i++){
+        for(int j=0; j<TAM; j++){
+            if(m[i][j] == num){
+                return 1;
+            }
+        }
+    }
+    for(int k=0; k<col; k++){
+        if(m[fila][k] == num){
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void cargarMatriz(int m[TAM][TAM]){
+    for(int i=0; i<TAM; i++){
+        for(int j=0; j<TAM; j++){
+            int numAleatorio;
+            do{
+                numAleatorio = rand() % (98 - 10 + 1) + 10;
+            }while(numAleatorio % 2 != 0 || estaRepetido(m,i,j,numAleatorio) == 1);
+            m[i][j] = numAleatorio;
+        }
+    }
+}
+
+void mostrarMatriz(int m[TAM][TAM]){
+    printf("MATRIZ:\n");
+    for(int i=0; i<TAM; i++){
+        for(int j=0; j<TAM; j++){
+            printf("%4d ", m[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void calcularTotalesColumna(int m[TAM][TAM], int totales[TAM]){
+    for(int c=0; c<TAM; c++){
+        totales[c] = 0;
+        for(int f=0; f<TAM; f++){
+            totales[c] = totales[c] + m[f][c];
+        }
+    }
+}
+
+void mostrarTotalesColumna(int totales[TAM]){
+    printf("TOTALES POR COLUMNA:\n");
+    for(int f=0; f<TAM; f++){
+        printf("Columna %d: %d\n", f+1, totales[f]);
+    }
+}
+
+int sumarDiagonalPrincipal(int m[TAM][TAM]){
+    int suma = 0;
+    for(int f=0; f<TAM; f++){
+        for(int c=0; c<TAM; c++){
+            if(f==c){
+                suma = suma + m[f][c];
+            }
+        }
+    }
+    return suma;
+}
+
+int sumarDiagonalSecundaria(int m[TAM][TAM]){
+    int suma = 0;
+    for(int f=0; f<TAM; f++){
+        for(int c=0; c<TAM; c++){
+            if(f + c == TAM-1){
+                suma = suma + m[f][c];
+            }
+        }
+    }
+    return suma;
+}
+
+float promedioSobreDiagonal(int m[TAM][TAM]){
+    int suma=0, contador=0;
+    for(int f=0; f<TAM; f++){
+        for(int c=0; c<TAM; c++){
+            if(c > f){
+                suma = suma + m[f][c];
+                contador++;
+            }
+        }
+    }
+    return suma / (float)contador;
+}
+
+void mostrarMinimo(int m[TAM][TAM]){
+    int min =  m[0][0], fila=0, columna=0;
+    for(int f=0; f<TAM; f++){
+        for(int c=0; c<TAM; c++){
+            if(min > m[f][c]){
+                min = m[f][c];
+                fila = f;
+                columna = c;
+            }
+        }
+    }
+    printf("MINIMO: %d (Fila %d, Columna %d)\n", min, fila+1, columna+1);
+}
+
+int main(){
+
+    srand(time(NULL));
+
+    int matriz[TAM][TAM];
+    int totales[TAM];
+
+    cargarMatriz(matriz);
+    mostrarMatriz(matriz);
+    calcularTotalesColumna(matriz, totales);
+    mostrarTotalesColumna(totales);
+    printf("DIAGONAL PRINCIPAL: %d\n", sumarDiagonalPrincipal(matriz));
+    printf("DIAGONAL SECUNDARIA: %d\n", sumarDiagonalSecundaria(matriz));
+    printf("PROMEDIO SOBRE DIAGONAL: %.2f\n", promedioSobreDiagonal(matriz));
+    mostrarMinimo(matriz);
+
+    return 0;
+}
