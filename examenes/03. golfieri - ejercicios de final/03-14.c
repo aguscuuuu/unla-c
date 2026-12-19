@@ -27,10 +27,6 @@ void calcularPromedios(float promedios[3], int partidos[3][3]){
     }
 }
 
-int jugadorConMasGoles(int partidos[3][3], char jugadores[3][40]){
-
-}
-
 void mostrarInforme(char jugadores[3][40], int partidos[3][3], float promedios[3]){
     printf("%-30s%-20s%-20s%-20s%s\n", "Jugador", "Partido 1", "Partido 2", "Partido 3", "Promedio");
     for(int i=0; i<3; i++){
@@ -54,7 +50,13 @@ void mostrarInforme(char jugadores[3][40], int partidos[3][3], float promedios[3
 }
 
 void jugadoresQueNoHicieronGoles(int partidos[3][3], char jugadores[3][40]){
-
+    for(int f=0; f<3; f++){
+        for(int c=0; c<3; c++){
+            if(partidos[f][c] == 0){
+                printf("%s no hizo goles en el partido %d\n", jugadores[f], c+1);
+            }
+        }
+    }
 }
 
 int main(){
@@ -69,6 +71,7 @@ int main(){
     cargarPartidos(partidos);
     calcularPromedios(promedios, partidos);
     mostrarInforme(jugadores, partidos, promedios);
+    jugadoresQueNoHicieronGoles(partidos, jugadores);
 
     return 0;
 }
